@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utsav college fest</title>
+<meta name="claude:search" content="A responsive website for Utsav, a fictional college festival. Visitors filter the event schedule by day and try a demo registration form. Web design portfolio project.">
+<style>
+:root{--bg:#fff6fb;--ink:#321447;--hot:#c2186a;--card:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0b2a;--ink:#f8eafd;--hot:#ff79bd;--card:#321747;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d0b2a;--ink:#f8eafd;--hot:#ff79bd;--card:#321747;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Trebuchet MS",system-ui,sans-serif}
+main,footer{max-width:52rem;margin:auto;padding:1.5rem 1.25rem}
+h1{font-size:clamp(3.5rem,18vw,9rem);line-height:1;margin:1rem 0;color:var(--hot)}
+section{margin-top:3rem}
+button,input,select{font:inherit;padding:.65rem 1rem;border-radius:.5rem;border:2px solid var(--hot);background:var(--card);color:var(--ink)}
+button{cursor:pointer}button[aria-pressed="true"]{background:var(--hot);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+li{display:flex;justify-content:space-between;gap:1rem;background:var(--card);padding:1rem;margin-bottom:.5rem;border-radius:.5rem}
+li[hidden]{display:none}ul{padding:0}
+form{display:grid;gap:.5rem;max-width:26rem}
+</style></head><body>
+<main>
+<h1>Utsav</h1>
+<p>Two days of music, dance and code on campus.</p>
+<section aria-labelledby="s"><h2 id="s">Schedule</h2>
+<div role="group" aria-label="Filter by day"><button aria-pressed="true" data-day="all">Both days</button> <button aria-pressed="false" data-day="1">Day 1</button> <button aria-pressed="false" data-day="2">Day 2</button></div>
+<ul>
+<li data-day="1"><b>Code sprint</b><span>Day 1, 10 am</span></li>
+<li data-day="1"><b>Dance battle</b><span>Day 1, 4 pm</span></li>
+<li data-day="2"><b>Design jam</b><span>Day 2, 11 am</span></li>
+<li data-day="2"><b>Band night</b><span>Day 2, 6 pm</span></li>
+</ul></section>
+<section aria-labelledby="r"><h2 id="r">Register</h2>
+<form id="f">
+<label for="n">Name</label><input id="n" required autocomplete="name">
+<label for="e">Email</label><input id="e" type="email" required autocomplete="email">
+<label for="v">Event</label><select id="v"><option>Code sprint</option><option>Dance battle</option><option>Design jam</option><option>Band night</option></select>
+<button>Register</button>
+<p id="msg" role="status"></p>
+</form></section>
+</main>
+<footer>Utsav is a fictional fest. Portfolio project by Sakshi Patil; the form is a demo and sends no data.</footer>
+<script>
+const btns=document.querySelectorAll('[data-day]:is(button)');
+btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('li').forEach(li=>li.hidden=b.dataset.day!=='all'&&li.dataset.day!==b.dataset.day);
+});
+f.onsubmit=ev=>{ev.preventDefault();msg.textContent='Demo only: '+n.value+', your choice is '+v.value+'. Nothing was sent.';f.reset();};
+</script>
+</body></html>

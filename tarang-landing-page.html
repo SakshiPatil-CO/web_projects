@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarang electric scooter</title>
+<meta name="claude:search" content="A responsive landing page for Tarang, a fictional electric scooter. Visitors check how often they would charge for their daily ride and compare two sample models. Web design portfolio project.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5f3;--ink:#0d3b3a;--card:#fff;--sun:#ffd23f;--line:#b9d3ce;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#082423;--ink:#e6f4f1;--card:#103533;--line:#2c5854;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#082423;--ink:#e6f4f1;--card:#103533;--line:#2c5854;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif}
+.wrap{max-width:68rem;margin:auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0 0 .6rem}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid #e09b00;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:1.2rem}
+nav strong{font:800 1.4rem "Bricolage Grotesque",sans-serif}
+nav a{margin-left:1.2rem}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2.5rem;align-items:center;padding-block:3rem 4rem}
+.btn{display:inline-block;background:var(--sun);color:#0d3b3a;padding:.8rem 1.4rem;border-radius:2rem;font-weight:600;text-decoration:none}
+.calc{background:#0d3b3a;color:#fff;border-radius:1.5rem;padding:1.8rem}
+.calc input{width:100%;accent-color:var(--sun);margin:.6rem 0 1.4rem}
+.calc output{display:block;font:800 clamp(2.5rem,9vw,4rem)/1.1 "Bricolage Grotesque",sans-serif;color:var(--sun)}
+section{padding-block:3rem;border-top:1px solid var(--line)}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem}
+.model{background:var(--card);padding:1.5rem;border-radius:1rem}
+dl{display:grid;grid-template-columns:1fr auto;gap:.4rem;margin:0}dd{margin:0;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:.8rem 0;max-width:44rem}summary{font-weight:600;cursor:pointer}
+footer{padding-block:2rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap" aria-label="Main"><strong>Tarang</strong><div><a href="#models">Models</a><a href="#questions">Questions</a></div></nav>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Charge at home. Ride all week.</h1>
+      <p>An electric scooter for the daily run to college, work and the market.</p>
+      <a class="btn" href="#models">Compare models</a>
+    </div>
+    <div class="calc">
+      <label for="km">Your daily ride: <b id="kmText">20 km</b></label>
+      <input id="km" type="range" min="5" max="80" value="20">
+      <span>On the Tarang City, you charge about every</span>
+      <output id="days" for="km" aria-live="polite">5 days</output>
+      <small>Based on a sample range of 100 km per charge.</small>
+    </div>
+  </div>
+  <section id="models">
+    <h2>Two models</h2>
+    <div class="models">
+      <article class="model"><h3>Tarang City</h3><dl><dt>Range</dt><dd>100 km</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Full charge</dt><dd>4 hours</dd></dl></article>
+      <article class="model"><h3>Tarang Long</h3><dl><dt>Range</dt><dd>150 km</dd><dt>Top speed</dt><dd>75 km/h</dd><dt>Full charge</dt><dd>5.5 hours</dd></dl></article>
+    </div>
+  </section>
+  <section id="questions">
+    <h2>Before you buy</h2>
+    <details><summary>Can I charge it from a normal socket?</summary><p>In this concept, yes: it uses a standard home socket.</p></details>
+    <details><summary>Will I really get the full range?</summary><p>Real range changes with rider weight, speed, traffic and slopes, so expect less than the listed figure.</p></details>
+  </section>
+</main>
+<footer class="wrap">Tarang is a fictional brand. This is a design portfolio project by Sakshi Patil, and all figures are sample data.</footer>
+<script>
+const km=document.getElementById('km');
+km.addEventListener('input',()=>{
+  const d=Math.floor(100/km.value);
+  document.getElementById('kmText').textContent=km.value+' km';
+  document.getElementById('days').textContent=d<=1?'day':d+' days';
+});
+</script>
+</body>
+</html>
